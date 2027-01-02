@@ -74,6 +74,58 @@ sites:
   #   __dangerous__body_down_if_text_missing: '"database":{"state":"ok"'
   #   __dangerous__body_degraded_if_text_missing: '"boot":{"state":"ok"'
 
+  # The app on Stokenet, the test network: one static page under three names, served by Cloudflare.
+  # The marker is on the page's body, so an error page of Cloudflare reads down.
+  # The page can be up while the API or the database is down: those have checks of their own below.
+  - name: App, Stokenet (app-stokenet.oter.io)
+    slug: oter-app-stokenet
+    icon: https://raw.githubusercontent.com/OTER-Labs/upptime/master/assets/icons/oter.io.svg
+    url: https://app-stokenet.oter.io/
+    expectedStatusCodes:
+      - 200
+    maxResponseTime: 10000
+    __dangerous__body_down_if_text_missing: "data-sveltekit-prefetch"
+
+  - name: Governance, Stokenet (governance-stokenet.oter.io)
+    slug: oter-governance-stokenet
+    icon: https://raw.githubusercontent.com/OTER-Labs/upptime/master/assets/icons/oter.io.svg
+    url: https://governance-stokenet.oter.io/
+    expectedStatusCodes:
+      - 200
+    maxResponseTime: 10000
+    __dangerous__body_down_if_text_missing: "data-sveltekit-prefetch"
+
+  - name: Console, Stokenet (console-stokenet.oter.io)
+    slug: oter-console-stokenet
+    icon: https://raw.githubusercontent.com/OTER-Labs/upptime/master/assets/icons/oter.io.svg
+    url: https://console-stokenet.oter.io/
+    expectedStatusCodes:
+      - 200
+    maxResponseTime: 10000
+    __dangerous__body_down_if_text_missing: "data-sveltekit-prefetch"
+
+  # The API on Stokenet answers 200 whenever the process is up. The body says more: the site reads down when the API has
+  # no database, and degraded when the boot is not complete.
+  - name: API, Stokenet (api-stokenet.oter.io)
+    slug: oter-api-stokenet
+    icon: https://raw.githubusercontent.com/OTER-Labs/upptime/master/assets/icons/oter.io.svg
+    url: https://api-stokenet.oter.io/api/health
+    expectedStatusCodes:
+      - 200
+    maxResponseTime: 5000
+    __dangerous__body_down_if_text_missing: '"database":{"state":"ok"'
+    __dangerous__body_degraded_if_text_missing: '"boot":{"state":"ok"'
+
+  # The database's public gate on Stokenet. /health answers 200 with an empty body when the database
+  # does, so the status code is the whole check.
+  - name: Database, Stokenet (db-stokenet.oter.io)
+    slug: oter-db-stokenet
+    icon: https://raw.githubusercontent.com/OTER-Labs/upptime/master/assets/icons/oter.io.svg
+    url: https://db-stokenet.oter.io/health
+    expectedStatusCodes:
+      - 200
+    maxResponseTime: 5000
+
   # The blog. SvelteKit adapter-node on Railway (blog/railway.json); same <body> marker as the
   # landing (blog/src/app.html).
   - name: Blog (blog.oter.io)
